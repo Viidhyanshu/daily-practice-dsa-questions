@@ -120,3 +120,6 @@ public:
         return result;
     }
 };
+
+T.C : O(R × Q × α(n))
+S.C : O(n)
