@@ -58,3 +58,18 @@ Constraints:
 
 1 <= n == s.length <= 100
 s consists of lowercase English letters
+
+//solution
+
+class Solution {
+public:
+    int firstMatchingIndex(string s) {
+        int n = s.size();
+        for(int i =0; i <= n/ 2; i++){
+            if(s[i]==s[n-1-i]){
+                return i;
+            }
+        }
+        return -1;
+    }
+};
