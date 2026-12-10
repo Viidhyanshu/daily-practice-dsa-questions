@@ -47,3 +47,26 @@ operations[i].length == 2
 1 <= nums[i], operations[i][0], operations[i][1] <= 106
 operations[i][0] will exist in nums when applying the ith operation.
 operations[i][1] will not exist in nums when applying the ith operation.
+
+ //solution
+ class Solution {
+public:
+    vector<int> arrayChange(vector<int>& nums,
+                            vector<vector<int>>& operations) {
+        int n = nums.size();
+        unordered_map<int, int> pos;
+        for (int i = 0; i < n; ++i) {
+            pos[nums[i]] = i;
+        }
+
+        for (const auto& op : operations) {
+            int x = op[0], y = op[1];
+            int index = pos[x];
+            nums[index] = y;
+            pos.erase(x);
+            pos[y] = index;
+        }
+
+        return nums;
+    }
+};
