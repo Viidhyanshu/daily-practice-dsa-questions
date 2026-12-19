@@ -35,3 +35,26 @@ Constraints:
 1 <= words[i].length <= 20
 1 <= s.length <= 1000
 words[i] and s consist of only lowercase English letters.
+
+//solution
+class Solution {
+public:
+    bool isPrefixString(string s, vector<string>& words) {
+        int n = s.size();
+        int i = 0;
+        for(const string& word : words){
+            for(char ch : word){
+                if(i < n && ch ==s[i]){
+                    ++i;
+                }else{
+                    return false;
+                }
+            }
+            if(i == n){
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
