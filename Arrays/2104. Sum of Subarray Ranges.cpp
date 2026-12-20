@@ -51,3 +51,26 @@ Constraints:
 
 1 <= nums.length <= 1000
 -109 <= nums[i] <= 109
+
+ //solution
+ class Solution {
+public:
+    long long subArrayRanges(vector<int>& nums) {
+        int n = int(nums.size());
+        long long res = 0;
+        for(int i = 0; i < n; i++){
+            int minVal = nums[i];
+            int maxVal = nums[i];
+            for(int j =i; j<n; j++){
+                maxVal = max(maxVal, nums[j]);
+                minVal = min(minVal, nums[j]);
+                res += maxVal - minVal;
+            }
+        }
+        return res;
+    }
+};
+
+t.c. = o(n^2)
+
+ by stack t.c. o(n)
