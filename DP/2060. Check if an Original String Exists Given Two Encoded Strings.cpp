@@ -59,3 +59,63 @@ The number of consecutive digits in s1 and s2 does not exceed 3.
 
 //solution
 
+
+class Solution {
+    int n1, n2;
+    unordered_set<string> vis;
+
+    bool dfs(const string& s1, const string& s2, int i, int j, int diff) {
+        if (i == n1 && j == n2) return diff == 0;
+
+        string key = to_string(i) + "," + to_string(j) + "," + to_string(diff);
+
+        if (vis.count(key)) return false;
+        vis.insert(key);
+
+        if (diff == 0 && i < n1 && j < n2 && !isdigit(s1[i]) && s1[i] == s2[j]) {
+            if (dfs(s1, s2, i + 1, j + 1, 0)) return true;
+        }
+
+        if (i < n1 && diff <= 0) {
+            if (isdigit(s1[i])) {
+                int val = 0;
+
+                for (int k = i; k < n1 && isdigit(s1[k]); ++k) {
+                    val = val * 10 + (s1[k] - '0');
+
+                    if (dfs(s1, s2, k + 1, j, diff + val)) return true;
+                }
+            } 
+            else if (diff < 0) {
+                if (dfs(s1, s2, i + 1, j, diff + 1)) return true;
+            }
+        }
+
+        if (j < n2 && diff >= 0) {
+            if (isdigit(s2[j])) {
+                int val = 0;
+
+                for (int k = j; k < n2 && isdigit(s2[k]); ++k) {
+                    val = val * 10 + (s2[k] - '0');
+
+                    if (dfs(s1, s2, i, k + 1, diff - val)) return true;
+                }
+            } 
+            else if (diff > 0) {
+                if (dfs(s1, s2, i, j + 1, diff - 1)) return true;
+            }
+        }
+
+        return false;
+    }
+
+public:
+    bool possiblyEquals(string s1, string s2) {
+        n1 = s1.size();
+        n2 = s2.size();
+
+        vis.clear();
+
+        return dfs(s1, s2, 0, 0, 0);
+    }
+};
