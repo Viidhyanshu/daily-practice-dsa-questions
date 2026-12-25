@@ -41,3 +41,18 @@ Constraints:
 
 1 <= n <= 1000
 0 <= presses <= 1000
+
+
+ //solution
+ class Solution {
+public:
+    int flipLights(int n, int m) {
+        n = min(n, 3);
+
+        if (m == 0) return 1;
+        if (m == 1) return n == 1 ? 2 : n == 2 ? 3 : 4;
+        if (m == 2) return n == 1 ? 2 : n == 2 ? 4 : 7;
+
+        return n == 1 ? 2 : n == 2 ? 4 : 8;
+    }
+};
